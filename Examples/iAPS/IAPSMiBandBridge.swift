@@ -18,7 +18,7 @@ import UIKit
         self.storage = storage
         self.device = device
         broadcaster.register(GlucoseObserver.self, observer: self)
-        foreground = NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)
+        foreground = Foundation.NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in self?.reload() }
         client.start { [weak self] in self?.reload() }
@@ -31,7 +31,8 @@ import UIKit
     private func reload() {
         guard client.isEnabled else { return }
         guard let storage, let cgm = device?.cgmManager,
-              KnownPlugins.cgmIdForStatistics(for: cgm) != "simulator" else {
+              KnownPlugins.cgmIdForStatistics(for: cgm) != "simulator"
+        else {
             client.update([])
             return
         }
