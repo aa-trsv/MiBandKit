@@ -1,0 +1,1 @@
+{"name":"trio-band-live","version":"0.4.0","private":true,"scripts":{"release":"aiot release"},"devDependencies":{"aiot-toolkit":"2.0.5"}}
